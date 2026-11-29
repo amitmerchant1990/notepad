@@ -650,6 +650,21 @@ table tr td {
   border-radius: 0.55em !important;
 }
 
+.download-file-extension {
+  color: #667085;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.dark .download-file-extension {
+  color: #98a2b3;
+}
+
+.download-file-dialog input::selection {
+  background-color: #2f80ed;
+  color: #fff;
+}
+
 .form-control {
   border-radius: 8px;
   background-color: var(--dough-white);

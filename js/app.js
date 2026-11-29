@@ -1282,26 +1282,32 @@ you can buy me a coffee — the link of which is available in the About section.
 		$('#iconDropdown').removeClass('show');
 	})
 
-	notepad.downloadNotesPlain.click(function (e) {
-		saveTextAsFile(note.value, getFileName());
+	notepad.downloadNotesPlain.click(async function (e) {
+		const fileNameToSaveAs = await promptForDownloadFileName('txt', 'plain text');
+		if (fileNameToSaveAs) {
+			saveTextAsFile(note.value, fileNameToSaveAs);
+		}
 	});
 
-	notepad.downloadNotesPdf.click(function (e) {
-		exportNotesAsPDF(note.value, getPdfFileName());
+	notepad.downloadNotesPdf.click(async function (e) {
+		const fileNameToSaveAs = await promptForDownloadFileName('pdf', 'PDF');
+		if (fileNameToSaveAs) {
+			exportNotesAsPDF(note.value, fileNameToSaveAs);
+		}
 	});
 
-	notepad.downloadNotesDocx.click(function (e) {
-		const textToWrite = note.value;
-		const fileNameToSaveAs = getDocxFileName();
-
-		exportNotesAsDocx(textToWrite, fileNameToSaveAs);
+	notepad.downloadNotesDocx.click(async function (e) {
+		const fileNameToSaveAs = await promptForDownloadFileName('docx', 'DOCX');
+		if (fileNameToSaveAs) {
+			exportNotesAsDocx(note.value, fileNameToSaveAs);
+		}
 	});
 
-	notepad.downloadNotesHtml.click(function (e) {
-		const textToWrite = note.value;
-		const fileNameToSaveAs = getHtmlFileName();
-
-		downloadHTML(textToWrite, fileNameToSaveAs);
+	notepad.downloadNotesHtml.click(async function (e) {
+		const fileNameToSaveAs = await promptForDownloadFileName('html', 'HTML');
+		if (fileNameToSaveAs) {
+			downloadHTML(note.value, fileNameToSaveAs);
+		}
 	});
 
 	// Close dropdown if clicked outside

@@ -1,17 +1,67 @@
 function getFileName() {
-    return 'Notes-' + getCurrentDate() + '.txt';
+    return getDefaultFileName() + '.txt';
 }
 
 function getPdfFileName() {
-    return 'Notes-' + getCurrentDate() + '.pdf';
+    return getDefaultFileName() + '.pdf';
 }
 
 function getDocxFileName() {
-    return 'Notes-' + getCurrentDate() + '.docx';
+    return getDefaultFileName() + '.docx';
 }
 
 function getHtmlFileName() {
-    return 'Notes-' + getCurrentDate() + '.html';
+    return getDefaultFileName() + '.html';
+}
+
+function getDefaultFileName() {
+    return 'Notes-' + getCurrentDate();
+}
+
+async function promptForDownloadFileName(extension, formatName) {
+    const result = await Swal.fire({
+        title: `Download as ${formatName}`,
+        input: 'text',
+        inputLabel: `File name <span class="download-file-extension">.${extension}</span>`,
+        inputValue: getDefaultFileName(),
+        inputPlaceholder: 'File name',
+        showCancelButton: true,
+        confirmButtonText: 'Download',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#3085d6',
+        customClass: {
+            popup: 'download-file-dialog'
+        },
+        reverseButtons: true,
+        allowOutsideClick: false,
+        inputAutoTrim: true,
+        didOpen: () => {
+            const input = Swal.getInput();
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        },
+        inputValidator: (inputValue) => {
+            if (!inputValue || !inputValue.trim()) {
+                return 'Please enter a file name.';
+            }
+
+            return undefined;
+        }
+    });
+
+    // Older bundled SweetAlert2 versions only expose `value` on confirmation.
+    const isConfirmed = typeof result.isConfirmed === 'boolean'
+        ? result.isConfirmed
+        : Boolean(result.value);
+
+    if (!isConfirmed || !result.value) {
+        return null;
+    }
+
+    const fileName = result.value.trim().replace(new RegExp(`\\.${extension}$`, 'i'), '');
+    return `${fileName}.${extension}`;
 }
 
 function getCurrentDate() {
