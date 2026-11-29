@@ -35,13 +35,6 @@ async function promptForDownloadFileName(extension, formatName) {
         reverseButtons: true,
         allowOutsideClick: false,
         inputAutoTrim: true,
-        didOpen: () => {
-            const input = Swal.getInput();
-            if (input) {
-                input.focus();
-                input.select();
-            }
-        },
         inputValidator: (inputValue) => {
             if (!inputValue || !inputValue.trim()) {
                 return 'Please enter a file name.';

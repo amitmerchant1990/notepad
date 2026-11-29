@@ -1735,8 +1735,12 @@ you can buy me a coffee — the link of which is available in the About section.
 		}
 
 		if ((event.ctrlKey || event.metaKey) && event.code === 'KeyS') {
-			saveTextAsFile(note.value, getFileName());
 			event.preventDefault();
+			promptForDownloadFileName('txt', 'plain text').then(fileNameToSaveAs => {
+				if (fileNameToSaveAs) {
+					saveTextAsFile(note.value, fileNameToSaveAs);
+				}
+			});
 		}
 
 		if (event.altKey && event.code === 'KeyS') {
