@@ -113,7 +113,7 @@ $(document).ready(function () {
 		{
 			text: "If Notepad has become part of your workflow, a coffee helps me improve it.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: false
+			active: true
 		},
 		{
 			text: "Enjoying the clutter-free writing experience? Consider buying me a coffee for your support.",
