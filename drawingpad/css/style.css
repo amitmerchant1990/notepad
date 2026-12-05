@@ -324,6 +324,57 @@ textarea {
     border-radius: 50%;
 }
 
+.color-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-picker:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.color-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.color-picker-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+.color-picker-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.color-swatch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+}
+
 .pen-sizes {
     display: flex;
     gap: 4px;

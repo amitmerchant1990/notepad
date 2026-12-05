@@ -89,7 +89,8 @@ function resizeCanvas() {
 }
 
 // Set drawing options
-canvas.freeDrawingBrush.color = 'black';
+let selectedPenColor = '#000000';
+canvas.freeDrawingBrush.color = selectedPenColor;
 canvas.freeDrawingBrush.width = 2; // Default to smallest size
 
 function createCursorDataUrl(svg) {
@@ -141,8 +142,25 @@ function updateCanvasCursor() {
 // Tool mode functionality
 const toolModeButtons = document.querySelectorAll('.tool-mode');
 const penSizeButtons = document.querySelectorAll('.pen-size');
+const penColorInput = document.getElementById('pen-color');
+const colorSwatch = document.querySelector('.color-swatch');
 let currentToolMode = 'pen';
 let currentPenSize = 2;
+
+function updateColorSwatch() {
+    colorSwatch.style.backgroundColor = selectedPenColor;
+    colorSwatch.style.boxShadow = `0 0 0 1px ${selectedPenColor}`;
+}
+
+penColorInput.addEventListener('input', (event) => {
+    selectedPenColor = event.target.value;
+
+    if (currentToolMode === 'pen') {
+        canvas.freeDrawingBrush.color = selectedPenColor;
+    }
+
+    updateColorSwatch();
+});
 
 // Tool mode switching
 toolModeButtons.forEach(button => {
@@ -160,7 +178,7 @@ toolModeButtons.forEach(button => {
         if (currentToolMode === 'eraser') {
             canvas.freeDrawingBrush.color = 'white'; // Eraser draws in white
         } else {
-            canvas.freeDrawingBrush.color = 'black'; // Pen draws in black
+            canvas.freeDrawingBrush.color = selectedPenColor;
         }
         
         // Apply current size to the new tool mode
@@ -222,3 +240,4 @@ document.getElementById('clear').addEventListener('click', () => {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas(); // Initial resize
 updateCanvasCursor();
+updateColorSwatch();
