@@ -63,7 +63,7 @@ $(document).ready(function () {
 		{
 			text: "Notepad is maintained independently and intentionally has no ads, accounts, or clutter. Your support helps pay for the ongoing development and new features.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: false
+			active: true
 		},
 		{
 			text: "Join 100+ people supporting Notepad's development!",
