@@ -1018,6 +1018,8 @@ you can buy me a coffee — the link of which is available in the About section.
 					enableDeviceTheme(themeConfig);
 					break;
 			}
+
+			syncPictureInPictureTheme(activePipWindow);
         });
     });
 
@@ -1625,6 +1627,15 @@ you can buy me a coffee — the link of which is available in the About section.
 	});
 
 	const pipButton = document.getElementById('pip');
+	let activePipWindow = null;
+
+	function syncPictureInPictureTheme(pipWindow) {
+		if (!pipWindow || !pipWindow.document.body) {
+			return;
+		}
+
+		pipWindow.document.body.classList.toggle('dark', document.body.classList.contains('dark'));
+	}
 
 	// Only show the Picture-in-Picture 
 	// button if the browser supports it
@@ -1635,10 +1646,11 @@ you can buy me a coffee — the link of which is available in the About section.
 			const appTextarea = document.getElementById("textareaContainer");
 
 			// Open a Picture-in-Picture window.
-			const pipWindow = await documentPictureInPicture.requestWindow({
+			activePipWindow = await documentPictureInPicture.requestWindow({
 				width: 350,
 				height: 500,
 			});
+			const pipWindow = activePipWindow;
 
 			[...document.styleSheets].forEach((styleSheet) => {
 				try {
@@ -1658,6 +1670,8 @@ you can buy me a coffee — the link of which is available in the About section.
 				}
 			});
 
+			syncPictureInPictureTheme(pipWindow);
+
 			// Move the textarea to the Picture-in-Picture window.
 			pipWindow.document.body.append(appTextarea);
 
@@ -1668,11 +1682,10 @@ you can buy me a coffee — the link of which is available in the About section.
 				const overlay = document.querySelector(".overlay");
 				mainContainer.append(textareaContainer);
 				mainContainer.classList.remove("pip");
+				activePipWindow = null;
 
 				overlay.style.display = "none";
 				overlay.style.pointerEvents = "none";
-
-				textareaContainer.classList.remove("dark");
 			});
 		});
 
@@ -1691,13 +1704,7 @@ you can buy me a coffee — the link of which is available in the About section.
 				stopTimer();
 			}
 
-			if (localStorage.getItem('mode') && localStorage.getItem('mode') == 'dark') {
-				textareaContainer.classList.add("dark");
-			}
-
-			if (localStorage.getItem('mode') && localStorage.getItem('mode') == 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-				textareaContainer.classList.add("dark");
-			}
+			syncPictureInPictureTheme(activePipWindow);
 		});
 	}
 
@@ -1707,6 +1714,7 @@ you can buy me a coffee — the link of which is available in the About section.
 		if (state.mode && state.mode === 'device') {
 			enableDeviceTheme(themeConfig);
 		}
+		syncPictureInPictureTheme(activePipWindow);
 	});
 
 	// This hides the install app button 
