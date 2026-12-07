@@ -64,6 +64,15 @@
           data-close-about>Close</button></div>
     </section>
   </div>
+  <div id="deleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle" hidden>
+    <div class="modal-backdrop" data-close-delete></div>
+    <section class="modal-card modal-card-small">
+      <button id="closeDelete" class="modal-close" type="button" aria-label="Close delete confirmation">×</button>
+      <h2 id="deleteTitle">Delete outline?</h2>
+      <p id="deleteMessage">This outline will be permanently removed from this device.</p>
+      <div class="modal-footer modal-footer-end"><button id="cancelDelete" class="button button-secondary" type="button">Cancel</button><button id="confirmDelete" class="button button-danger" type="button">Delete outline</button></div>
+    </section>
+  </div>
   <script src="app.js"></script>
 
   <!-- Global site tag (gtag.js) - Google Analytics - GA4 -->

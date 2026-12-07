@@ -63,13 +63,24 @@
   function renderSidebar() {
     outlineList.innerHTML = '';
     state.outlines.forEach(item => {
-      const button = document.createElement('button');
-      button.className = 'outline-list-item' + (item.id === activeId ? ' active' : '');
-      button.type = 'button';
-      button.textContent = item.title || 'Untitled outline';
-      button.title = item.title || 'Untitled outline';
-      button.addEventListener('click', () => selectOutline(item.id));
-      outlineList.appendChild(button);
+      const itemRow = document.createElement('div');
+      itemRow.className = 'outline-list-item' + (item.id === activeId ? ' active' : '');
+      const select = document.createElement('button');
+      select.className = 'outline-list-select';
+      select.type = 'button';
+      select.textContent = item.title || 'Untitled outline';
+      select.title = item.title || 'Untitled outline';
+      select.addEventListener('click', () => selectOutline(item.id));
+      itemRow.appendChild(select);
+      const remove = document.createElement('button');
+      remove.className = 'outline-delete';
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.title = 'Delete outline';
+      remove.setAttribute('aria-label', 'Delete ' + (item.title || 'untitled outline'));
+      remove.addEventListener('click', event => { event.stopPropagation(); openDeleteConfirm(item); });
+      itemRow.appendChild(remove);
+      outlineList.appendChild(itemRow);
     });
   }
   function selectOutline(nextId) {
@@ -257,6 +268,33 @@
   document.getElementById('closeAbout').addEventListener('click', closeAbout);
   document.querySelectorAll('[data-close-about]').forEach(element => element.addEventListener('click', closeAbout));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !aboutModal.hidden) closeAbout(); });
+  const deleteModal = document.getElementById('deleteModal');
+  const deleteMessage = document.getElementById('deleteMessage');
+  let pendingDeleteId = null;
+  function openDeleteConfirm(item) {
+    pendingDeleteId = item.id;
+    deleteMessage.textContent = '“' + (item.title || 'Untitled outline') + '” will be permanently removed from this device.';
+    deleteModal.hidden = false;
+    document.getElementById('confirmDelete').focus();
+  }
+  function closeDelete() { pendingDeleteId = null; deleteModal.hidden = true; }
+  function deletePendingOutline() {
+    if (!pendingDeleteId) return;
+    state.outlines = state.outlines.filter(item => item.id !== pendingDeleteId);
+    if (!state.outlines.length) state.outlines.push({ id: makeId(), title: 'Untitled outline', rows: [{ text: '', level: 0, checked: false }] });
+    if (!state.outlines.some(item => item.id === activeId)) activeId = state.outlines[0].id;
+    outline = getActive();
+    titleInput.value = outline.title;
+    collapsed.clear();
+    closeDelete();
+    render();
+    save();
+  }
+  document.getElementById('closeDelete').addEventListener('click', closeDelete);
+  document.getElementById('cancelDelete').addEventListener('click', closeDelete);
+  document.getElementById('confirmDelete').addEventListener('click', deletePendingOutline);
+  document.querySelectorAll('[data-close-delete]').forEach(element => element.addEventListener('click', closeDelete));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !deleteModal.hidden) closeDelete(); });
   titleInput.value = outline.title;
   render();
   renderSidebar();

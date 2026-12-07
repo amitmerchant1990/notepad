@@ -32,7 +32,7 @@ button {
 }
 
 .topbar {
-    height: 64px;
+    height: 54px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -600,4 +600,70 @@ kbd {
 
 .modal-footer .button {
     padding: 7px 12px;
+}
+
+.outline-list-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.outline-list-select {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 10px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.outline-delete {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    margin-right: 4px;
+    padding: 0;
+    color: #718092;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    opacity: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.outline-list-item:hover .outline-delete,
+.outline-list-item.active .outline-delete,
+.outline-delete:focus {
+    opacity: 1;
+}
+
+.outline-delete:hover {
+    color: #ff8a8a;
+    background: rgba(255, 138, 138, .1);
+}
+
+.modal-card-small {
+    max-width: 420px;
+}
+
+.modal-footer-end {
+    justify-content: flex-end;
+}
+
+.button-danger {
+    color: #fff;
+    background: #b94a48;
+    border-color: #b94a48;
+}
+
+.button-danger:hover {
+    background: #d45d5a;
+    border-color: #d45d5a;
 }
