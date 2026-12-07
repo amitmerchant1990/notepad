@@ -126,9 +126,9 @@ $(document).ready(function () {
 			active: false
 		},
 		{
-			text: "🚀 New tool → Case Converter",
-			url: "/case-converter",
-			active: false
+			text: "🚀 New tool → Outliner",
+			url: "/outliner",
+			active: true
 		},
 		{
 			isFeature: true,

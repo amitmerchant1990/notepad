@@ -75,6 +75,11 @@
     <priority>0.80</priority>
   </url>
   <url>
+    <loc>https://notepad.js.org/outliner/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://notepad.js.org/blog/</loc>
     <lastmod>2026-08-19</lastmod>
   </url>

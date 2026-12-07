@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple outliner tool for organizing ideas, thoughts, and notes.">
+  <meta name="theme-color" content="#1b222d">
+  <meta name="author" content="Amit Merchant">
+  <meta name="keywords" content="outliner,organization,tool,ideas,notes" />
+  <meta name="application-name" content="Outliner" />
+  <title>Outliner | A simple outliner tool for organizing ideas, thoughts, and notes | notepad.js.org</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar"><a class="brand" href="/">Notepad</a><span class="slash">/</span><span
+      class="page-name"><b>Outliner</b></span>
+    <div class="topbar-actions"><button id="aboutButton" class="nav-icon" type="button" aria-label="About Outliner"
+        title="About Outliner"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg></button></div>
+  </header>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Outlines">
+      <div class="sidebar-heading">
+        <h2>My outlines</h2><button id="newOutline" class="icon-button" type="button" aria-label="Create a new outline"
+          title="Create a new outline">+</button>
+      </div>
+      <div id="outlineList" class="outline-list"></div>
+    </aside>
+    <section class="editor">
+      <div class="toolbar">
+        <div>
+          <h1>Outliner</h1>
+          <p>Organize your thoughts and ideas, one line at a time.</p>
+        </div><button id="downloadImage" class="button button-primary" type="button">Download as image</button>
+      </div>
+      <section class="outline-card" aria-label="Outliner"><label class="sr-only" for="outlineTitle">Outline
+          title</label><input id="outlineTitle" class="outline-title" value="Plan a weekend trip" autocomplete="off">
+        <div id="outlineRows" class="outline-rows" role="tree" aria-label="Outline items"></div><button id="addItem"
+          class="add-item" type="button">+ Add item</button>
+      </section>
+      <p class="hint"><kbd>Enter</kbd> new item <span>·</span> <kbd>Tab</kbd> nest <span>·</span> drag an item to make
+        it a subitem</p>
+    </section>
+  </main>
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="modal-backdrop" data-close-about></div>
+    <section class="modal-card">
+      <button id="closeAbout" class="modal-close" type="button" aria-label="Close About">×</button>
+      <h2 id="aboutTitle">Outliner</h2>
+      <p>A simple tool for turning scattered thoughts and ideas into a clear hierarchy.</p>
+      <ul>
+        <li>Create multiple outlines and keep them on this device.</li>
+        <li>Use Tab, drag and drop, or the + button to create subitems.</li>
+        <li>Download any outline as a polished image.</li>
+      </ul>
+      <p class="modal-support">Enjoying Notepad? <a href="https://buymeacoffee.com/amitmerchant" target="_blank"
+          rel="noopener noreferrer">Buy me a coffee</a> to support its continued development.</p>
+      <div class="modal-footer"><a href="https://github.com/amitmerchant1990/notepad" target="_blank"
+          rel="noopener noreferrer">View Notepad on GitHub</a><button class="button button-secondary" type="button"
+          data-close-about>Close</button></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+
+  <!-- Global site tag (gtag.js) - Google Analytics - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-43339302-6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'UA-43339302-6');
+  </script>
+</body>
+
+</html>
