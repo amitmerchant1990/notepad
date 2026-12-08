@@ -295,6 +295,26 @@
   document.getElementById('confirmDelete').addEventListener('click', deletePendingOutline);
   document.querySelectorAll('[data-close-delete]').forEach(element => element.addEventListener('click', closeDelete));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !deleteModal.hidden) closeDelete(); });
+  const toastLinks = [
+    { text: 'If Notepad is part of your daily workflow, consider supporting it.', url: 'https://buymeacoffee.com/amitmerchant', active: true },
+    { text: 'Notepad is free and ad-free. Click here to support its development.', url: 'https://buymeacoffee.com/amitmerchant', active: true },
+  ];
+  function showRandomToastLink() {
+    const activeLinks = toastLinks.filter(link => link.active);
+    const link = activeLinks[Math.floor(Math.random() * activeLinks.length)];
+    if (!link) return;
+    document.getElementById('toastText').textContent = link.text;
+    document.getElementById('toastLink').href = link.url;
+    document.getElementById('toastPopup').classList.add('show');
+  }
+  function closeToastPopup() {
+    const toast = document.getElementById('toastPopup');
+    toast.classList.add('hide');
+    setTimeout(() => toast.classList.remove('show', 'hide'), 500);
+  }
+  document.getElementById('closeToastPopup').addEventListener('click', closeToastPopup);
+  document.getElementById('toastLink').addEventListener('click', closeToastPopup);
+  setTimeout(showRandomToastLink, 5000);
   titleInput.value = outline.title;
   render();
   renderSidebar();
