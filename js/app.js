@@ -43,7 +43,7 @@ $(document).ready(function () {
 		{
 			text: "This app is intentionally kept ad-free. If you appreciate that, buy me a coffee. Thank you! ❤️",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: false
+			active: true
 		},
 		{
 			text: "I'm an indie developer behind this app. Click here to support my work if you appreciate the effort.",
@@ -128,7 +128,7 @@ $(document).ready(function () {
 		{
 			text: "🚀 New tool → Outliner",
 			url: "/outliner",
-			active: true
+			active: false
 		},
 		{
 			isFeature: true,
