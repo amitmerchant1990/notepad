@@ -43,7 +43,7 @@ $(document).ready(function () {
 		{
 			text: "This app is intentionally kept ad-free. If you appreciate that, buy me a coffee. Thank you! ❤️",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: true
+			active: false
 		},
 		{
 			text: "I'm an indie developer behind this app. Click here to support my work if you appreciate the effort.",
@@ -113,7 +113,7 @@ $(document).ready(function () {
 		{
 			text: "If Notepad has become part of your workflow, a coffee helps me improve it.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: true
+			active: false
 		},
 		{
 			text: "Enjoying the clutter-free writing experience? Consider buying me a coffee for your support.",
@@ -123,7 +123,7 @@ $(document).ready(function () {
 		{
 			text: "Support the development of this app and help me dedicate more time to improving it.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: false
+			active: true
 		},
 		{
 			text: "🚀 New tool → Outliner",
