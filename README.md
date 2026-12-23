@@ -23,7 +23,7 @@ This is an offline-capable [Notepad](https://notepad.js.org/) which uses the [Se
   - Writing timer.
   - Note Statistics.
   - Snapshots.
-  - Ability to mimic typewriter sound when typing.
+  - Ability to mimic typewriter and mechanical keyboard (Everglide Oreo switches) sounds when typing.
   - Optional break reminders after long writing sessions.
   - Focus mode (on desktop).
   - Optimal line length for better reading experience.

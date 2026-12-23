@@ -95,6 +95,8 @@ function selector() {
             userChosenTransparentWordCountPillSelected: getState('userChosenTransparentWordCountPillSelected'),
             userChosenTypewriterSound: getState('userChosenTypewriterSound'),
             userChosenTypewriterVolume: getState('userChosenTypewriterVolume'),
+            userChosenMechanicalKeyboardSound: getState('userChosenMechanicalKeyboardSound'),
+            userChosenMechanicalKeyboardVolume: getState('userChosenMechanicalKeyboardVolume'),
             userChosenBreakReminders: getState('userChosenBreakReminders'),
             userChosenExplodingEffect: getState('userChosenExplodingEffect'),
             selectedFont: getState('selectedFont'),

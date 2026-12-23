@@ -378,7 +378,7 @@
                 <li><b>Full-screen mode</b> for a distraction-free writing experience.</li>
                 <li><b>Optimal line length</b> for better reading experience.</li>
                 <li><b>Note Statistics</b> and <b>Snapshots</b>.</li>
-                <li>Ability to mimic <b>typewriter (Hermes Precisa 305 model) sound</b> when typing.</li>
+                <li>Ability to mimic <b>typewriter (Hermes Precisa 305 model)</b> and <b>mechanical keyboard (Everglide Oreo switches)</b> sounds when typing.</li>
                 <li>Optional <b><a href="https://buymeacoffee.com/amitmerchant/new-notepad-break-reminders" target="_blank">Break Reminders</a></b> to gently suggest short breaks after long writing sessions.</li>
                 <li>Supports <b>monospaced</b> and <b>dyslexic fonts</b>.</li>
                 <li><b>Floating window</b> (in supported browsers) to effectively take notes across other apps.</li>
@@ -815,6 +815,12 @@
             <div id="changelog" class="container tab-pane fade">
               <div class="changelog-card">
                 <div class="changelog-timeline">
+                  <h4>23rd Dec, 2026</h4>
+                  <ul>
+                    <li>Added an optional <b>Mechanical Keyboard sound</b> powered by <a href="https://clackety.dev/" target="_blank">Clackety</a>, with an <b>Everglide Oreo</b> switch profile and volume control.</li>
+                    <li>Mechanical keyboard and typewriter sounds are mutually exclusive and work offline.</li>
+                  </ul>
+
                   <h4>17th Nov, 2026</h4>
                   <ul>
                     <li>Added a new <b>Smart Auto-Lists</b> option in preference.</li>
@@ -1648,7 +1654,7 @@
                   </a>
                 </label>
                 <div class="col-sm-6 col-md-5">
-                  <div class="checkbox checbox-switch generic-flex typewriter-switch">
+                  <div class="checkbox checbox-switch generic-flex typewriter-switch typewriter-sound-switch">
                     <div class="typewriter-switch-volume">
                         <div class="volume-control" id="typewriterVolumeControl">
                             <input type="range" min="0" max="100" value="4" class="volume-slider" id="typewriterVolume">
@@ -1657,6 +1663,29 @@
                     </div>
                     <label>
                         <input type="checkbox" name="typewriterSound" id="typewriterSound"/>
+                        <span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label col-sm-6 col-md-6 generic-flex">
+                  Mechanical keyboard sound
+                  <a href="#" data-toggle="tooltip" title="Uses Clackety's Everglide Oreo sound pack for realistic mechanical keyboard sounds when typing">
+                    <img src="img/tooltip.svg" alt="Tooltip Icon" />
+                  </a>
+                </label>
+                <div class="col-sm-6 col-md-5">
+                  <div class="checkbox checbox-switch generic-flex mechanical-keyboard-switch">
+                    <div class="typewriter-switch-volume">
+                        <div class="volume-control" id="mechanicalKeyboardVolumeControl">
+                            <input type="range" min="0" max="100" value="55" class="volume-slider" id="mechanicalKeyboardVolume">
+                        </div>
+                        <span id="mechanicalKeyboardVolumeValue" title="Mechanical keyboard volume"></span>
+                    </div>
+                    <label>
+                        <input type="checkbox" name="mechanicalKeyboardSound" id="mechanicalKeyboardSound"/>
                         <span></span>
                     </label>
                   </div>

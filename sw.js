@@ -1,6 +1,6 @@
 importScripts('js/libraries/cache-polyfill.js');
 
-let CACHE_VERSION = 'app-v38';
+let CACHE_VERSION = 'app-v41';
 let CACHE_FILES = [
     '/',
     'index.html',
@@ -16,6 +16,10 @@ let CACHE_FILES = [
     'js/unicode-picker.js',
     'js/unicode-symbols.js',
     'js/white-noise-player.js',
+    'js/vendor/clackety/index.js',
+    'js/vendor/clackety/audio.js',
+    'js/vendor/clackety/catalog.js',
+    'js/vendor/clackety/generated/everglide-oreo.js',
     'css/bootstrap.min.css',
     'css/style.css',
     'css/snapshots.css',

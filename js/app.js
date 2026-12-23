@@ -423,7 +423,7 @@ The app offers the following set of features:
 - Writing timer.
 - View Note Statistics.
 - Snapshots.
-- Ability to mimic typewriter sound when typing.
+- Ability to mimic typewriter and mechanical keyboard sounds when typing.
 - Optional break reminders after long writing sessions.
 - Keyboard shortcuts for common actions.
 - Focus mode to leave you with a barebones and pristine editor.
@@ -466,6 +466,7 @@ you can buy me a coffee — the link of which is available in the About section.
 	const characterAndWordCountText = calculateCharactersAndWords(noteItem);
 
 	let typewriterSoundEnabled;
+	let mechanicalKeyboardSoundEnabled;
 	const typeSound = new Audio('/sounds/typewriter/typewriter-key-press-02.mp3');
 	const carriageReturnSound = new Audio('/sounds/typewriter/typewriter-carriage-return-01.mp3');
 	const spacebarSound = new Audio('/sounds/typewriter/space.mp3');
@@ -473,7 +474,11 @@ you can buy me a coffee — the link of which is available in the About section.
 	typeSound.volume = 0.2; // keep it subtle
 	const userChosenTypewriterSound = state.userChosenTypewriterSound;
 	const userChosenTypewriterVolume = state.userChosenTypewriterVolume;
+	const userChosenMechanicalKeyboardSound = state.userChosenMechanicalKeyboardSound;
+	const userChosenMechanicalKeyboardVolume = state.userChosenMechanicalKeyboardVolume;
 	const userChosenExplodingEffect = state.userChosenExplodingEffect;
+	let mechanicalKeyboard = null;
+	let mechanicalKeyboardLoadPromise = null;
 
 	let explodingEffectEnabled;
 	let keyburstLayer = $('#keyburstLayer');
@@ -628,11 +633,20 @@ you can buy me a coffee — the link of which is available in the About section.
 		$('#typewriterSound').prop('checked', typewriterSoundEnabled);
 	}
 
-	if (typewriterSoundEnabled) {
-		$('.typewriter-switch-volume').show();
-	} else {
-		$('.typewriter-switch-volume').hide();
+	mechanicalKeyboardSoundEnabled = userChosenMechanicalKeyboardSound == 'Yes';
+	$('#mechanicalKeyboardSound').prop('checked', mechanicalKeyboardSoundEnabled);
+	if (mechanicalKeyboardSoundEnabled && typewriterSoundEnabled) {
+		typewriterSoundEnabled = false;
+		$('#typewriterSound').prop('checked', false);
+		localStorage.setItem('userChosenTypewriterSound', 'No');
 	}
+
+	if (typewriterSoundEnabled) {
+		$('.typewriter-sound-switch .typewriter-switch-volume').show();
+	} else {
+		$('.typewriter-sound-switch .typewriter-switch-volume').hide();
+	}
+	$('.mechanical-keyboard-switch .typewriter-switch-volume').toggle(mechanicalKeyboardSoundEnabled);
 
 	if (!userChosenTypewriterVolume) {
 		$('#typewriterVolume').val(editorConfig.defaultTypewriterVolume);
@@ -640,6 +654,51 @@ you can buy me a coffee — the link of which is available in the About section.
 	}else {
 		$('#typewriterVolume').val(userChosenTypewriterVolume);
 		$('#typewriterVolumeValue').text(userChosenTypewriterVolume + '%');
+	}
+
+	const mechanicalKeyboardVolume = userChosenMechanicalKeyboardVolume || 55;
+	$('#mechanicalKeyboardVolume').val(mechanicalKeyboardVolume);
+	$('#mechanicalKeyboardVolumeValue').text(mechanicalKeyboardVolume + '%');
+
+	function loadMechanicalKeyboard() {
+		if (!mechanicalKeyboardLoadPromise) {
+			mechanicalKeyboardLoadPromise = import('./vendor/clackety/index.js')
+				.then(({ clackety }) => {
+					mechanicalKeyboard = clackety({
+						target: notepad.note[0],
+						switch: 'everglide-oreo',
+						volume: Number($('#mechanicalKeyboardVolume').val()) / 100,
+						pitch: 0.01,
+						stereo: 0.15,
+						autoResume: true
+					});
+					return mechanicalKeyboard;
+				})
+				.catch((error) => {
+					console.warn('Unable to load Clackety:', error);
+					mechanicalKeyboardLoadPromise = null;
+					return null;
+				});
+		}
+
+		return mechanicalKeyboardLoadPromise;
+	}
+
+	async function enableMechanicalKeyboardSound() {
+		const keyboard = await loadMechanicalKeyboard();
+		if (!keyboard) return false;
+		keyboard.setVolume(Number($('#mechanicalKeyboardVolume').val()) / 100);
+		await keyboard.enable();
+		return true;
+	}
+
+	// Restore the listener when the preference was enabled before a reload.
+	// Clackety keeps the audio context suspended until the first user gesture,
+	// but it can safely attach its listeners and preload the local sound pack now.
+	if (mechanicalKeyboardSoundEnabled) {
+		enableMechanicalKeyboardSound().catch((error) => {
+			console.warn('Unable to restore Clackety:', error);
+		});
 	}
 
 	// Initialize explosion effect preference
@@ -783,9 +842,47 @@ you can buy me a coffee — the link of which is available in the About section.
 		typewriterSoundEnabled = isEnabled;
 
 		if (isEnabled) {
-			$('.typewriter-switch-volume').show();
+			mechanicalKeyboardSoundEnabled = false;
+			$('#mechanicalKeyboardSound').prop('checked', false);
+			localStorage.setItem('userChosenMechanicalKeyboardSound', 'No');
+			mechanicalKeyboard?.disable();
+			$('.mechanical-keyboard-switch .typewriter-switch-volume').hide();
+			$('.typewriter-sound-switch .typewriter-switch-volume').show();
 		} else {
-			$('.typewriter-switch-volume').hide();
+			$('.typewriter-sound-switch .typewriter-switch-volume').hide();
+		}
+	});
+
+	// Clackety and the typewriter sound share the same typing gesture. Keep
+	// them mutually exclusive and enable Clackety from the user's click.
+	$('#mechanicalKeyboardSound').on('change', async function() {
+		const isEnabled = $(this).is(':checked');
+		mechanicalKeyboardSoundEnabled = isEnabled;
+		localStorage.setItem('userChosenMechanicalKeyboardSound', isEnabled ? 'Yes' : 'No');
+
+		if (!isEnabled) {
+			mechanicalKeyboard?.disable();
+			$('.mechanical-keyboard-switch .typewriter-switch-volume').hide();
+			return;
+		}
+
+		typewriterSoundEnabled = false;
+		$('#typewriterSound').prop('checked', false);
+		localStorage.setItem('userChosenTypewriterSound', 'No');
+		$('.typewriter-sound-switch .typewriter-switch-volume').hide();
+		$('.mechanical-keyboard-switch .typewriter-switch-volume').show();
+
+		try {
+			if (!(await enableMechanicalKeyboardSound())) {
+				throw new Error('Clackety failed to load');
+			}
+		} catch (error) {
+			console.warn('Unable to enable Clackety:', error);
+			mechanicalKeyboardSoundEnabled = false;
+			$('#mechanicalKeyboardSound').prop('checked', false);
+			localStorage.setItem('userChosenMechanicalKeyboardSound', 'No');
+			$('.mechanical-keyboard-switch .typewriter-switch-volume').hide();
+			showToast('Mechanical keyboard sound could not be loaded.');
 		}
 	});
 
@@ -827,6 +924,13 @@ you can buy me a coffee — the link of which is available in the About section.
 		volumePreviewTimer = setTimeout(() => {
 			playTypeSound();
 		}, 500);
+	});
+
+	$('#mechanicalKeyboardVolume').on('input', function() {
+		const volume = $(this).val();
+		localStorage.setItem('userChosenMechanicalKeyboardVolume', volume);
+		$('#mechanicalKeyboardVolumeValue').text(volume + '%');
+		mechanicalKeyboard?.setVolume(volume / 100);
 	});
 
 	notepad.wordCount.text(characterAndWordCountText);
@@ -1593,6 +1697,21 @@ you can buy me a coffee — the link of which is available in the About section.
 			removeState('userChosenTypewriterVolume');
 			$('#typewriterVolume').val(editorConfig.defaultTypewriterVolume);
 			$('#typewriterVolumeValue').text(editorConfig.defaultTypewriterVolume + '%');
+		}
+
+		if (selector().state.userChosenMechanicalKeyboardSound) {
+			removeState('userChosenMechanicalKeyboardSound');
+			mechanicalKeyboardSoundEnabled = false;
+			mechanicalKeyboard?.disable();
+			$('#mechanicalKeyboardSound').prop('checked', false);
+			$('.mechanical-keyboard-switch .typewriter-switch-volume').hide();
+		}
+
+		if (selector().state.userChosenMechanicalKeyboardVolume) {
+			removeState('userChosenMechanicalKeyboardVolume');
+			$('#mechanicalKeyboardVolume').val(55);
+			$('#mechanicalKeyboardVolumeValue').text('55%');
+			mechanicalKeyboard?.setVolume(0.55);
 		}
 
 		if (selector().state.userChosenBreakReminders) {
