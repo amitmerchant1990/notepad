@@ -36,9 +36,9 @@ $(document).ready(function () {
 			active: false
 		},
 		{
-			text: "🎉 Happy New Year! If this app made your year a little easier, you can buy me a coffee ☕️",
+			text: "🎉 Happy New Year! If this app made your year a little easier, consider buying me a coffee to show your support. ❤️",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: false
+			active: true
 		},
 		{
 			text: "This app is intentionally kept ad-free. If you appreciate that, buy me a coffee. Thank you! ❤️",
@@ -48,12 +48,12 @@ $(document).ready(function () {
 		{
 			text: "I'm an indie developer behind this app. Click here to support my work if you appreciate the effort.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: true
+			active: false
 		},
 		{
 			text: "Sponsor this project with as low as one coffee if it has helped you in any way.",
 			url: "https://buymeacoffee.com/amitmerchant",
-			active: true
+			active: false
 		},
 		{
 			text: "A small independent project, built with considerable care. Your support helps me keep building.",
