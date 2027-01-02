@@ -177,6 +177,7 @@ function resetWriteDirection(defaultWriteDirection) {
 }
 
 function resetTexture(defaultTexture) {
+    $(document.body).removeClass('vellum-paper');
     $(document.body).removeClass('dotted-paper');
     $(document.body).removeClass('graph-paper');
     $(document.body).removeClass('chessboard-paper');

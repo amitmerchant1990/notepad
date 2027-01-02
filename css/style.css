@@ -1981,6 +1981,34 @@ a {
   font-family: Optima, Candara, 'Noto Sans', source-sans-pro, sans-serif;
 }
 
+.vellum-paper {
+  background-color: #fffaec;
+  background-image:
+    url("../img/paper-fibres.png"),
+    radial-gradient(ellipse at 45% 36%, rgba(255, 255, 255, 0.34), transparent 70%),
+    url("../img/pulp.png");
+  background-size: auto, 100% 100%, 288px auto;
+  background-position: 0 0, center, 0 0;
+  background-repeat: repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, multiply;
+}
+
+.vellum-paper textarea {
+  border-color: transparent;
+}
+
+.dark.vellum-paper {
+  background-color: #1c242f;
+  background-image:
+    url("../img/paper-fibres.png"),
+    radial-gradient(ellipse at 50% 35%, rgba(177, 171, 143, 0.12), transparent 0%),
+    url("../img/pulp.png");
+  background-size: auto, 100% 100%, 288px auto;
+  background-position: 0 0, center, 0 0;
+  background-repeat: repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, multiply;
+}
+
 .grain-paper {
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%20viewBox='0%200%20160%20160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23n)'%20opacity='0.14'/%3E%3C/svg%3E");
   background-repeat: repeat;
